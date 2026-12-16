@@ -100,6 +100,10 @@ class EcoforestApi:
         """Fetch status (1002), menu-2 stats (1020), and alarms (1079)."""
         status = await self._request({"idOperacion": API_STATUS_OP})
         stats = await self._request({"idOperacion": API_STATS_OP})
+        if not status or not stats or ("estado" not in status and "Es" not in stats):
+            raise EcoforestConnectionError(
+                "Incomplete or empty telemetry payload received from Ecoforest controller"
+            )
         alarms = await self._request({"idOperacion": API_ALARMS_OP})
         return Device.build({"status": status, "stats": stats, "alarms": alarms})
 

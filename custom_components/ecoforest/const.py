@@ -6,3 +6,4 @@ DOMAIN = "ecoforest"
 MANUFACTURER = "Ecoforest"
 
 POLLING_INTERVAL = timedelta(seconds=30)
+STALE_DATA_GRACE_PERIOD = timedelta(minutes=3)
