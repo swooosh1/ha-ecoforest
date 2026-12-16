@@ -179,6 +179,7 @@ class Device:
     auger_off_time: float | None
     max_power_level: int | None
     operating_state_code: int | None
+    raw_status_code: int | None
     ignition_count: int | None
     total_runtime_hours: float | None
     igniter_state: int | None
@@ -213,6 +214,8 @@ class Device:
         fuel_type = FUEL_MAPPING.get(raw_fuel, raw_fuel if raw_fuel else None)
 
         status_code = _safe_int(status.get("estado"))
+        stats_code = _safe_int(stats.get("Es"))
+        raw_status_code = status_code if status_code is not None else stats_code
         state = STATE_MAPPING.get(status_code, State.OFF) if status_code is not None else State.OFF
 
         raw_alarm = alarms.get("get_alarmas", "").strip()
@@ -279,6 +282,7 @@ class Device:
             auger_off_time=_safe_float(stats.get("Pf")),
             max_power_level=_safe_int(stats.get("Ni")),
             operating_state_code=_safe_int(stats.get("Es")),
+            raw_status_code=raw_status_code,
             ignition_count=_safe_int(stats.get("Ne")),
             total_runtime_hours=_safe_float(stats.get("Nh")),
             igniter_state=_safe_int(stats.get("Re")),

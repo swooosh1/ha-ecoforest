@@ -55,6 +55,9 @@
           "unknown": "Unknown alarm"
         }
       },
+      "raw_status_code": {
+        "name": "Status code"
+      },
       "max_power_level": {
         "name": "Max power level"
       },

@@ -55,6 +55,12 @@ SENSOR_TYPES: tuple[EcoforestSensorEntityDescription, ...] = (
         value_fn=lambda data: data.alarm.value if data.alarm else "none",
     ),
     EcoforestSensorEntityDescription(
+        key="raw_status_code",
+        translation_key="raw_status_code",
+        state_class=SensorStateClass.MEASUREMENT,
+        value_fn=lambda data: data.raw_status_code,
+    ),
+    EcoforestSensorEntityDescription(
         key="max_power_level",
         translation_key="max_power_level",
         state_class=SensorStateClass.MEASUREMENT,

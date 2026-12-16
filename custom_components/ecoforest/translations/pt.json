@@ -55,6 +55,9 @@
           "unknown": "Alarme desconhecido"
         }
       },
+      "raw_status_code": {
+        "name": "Código de estado"
+      },
       "max_power_level": {
         "name": "Nível máximo de potência"
       },
