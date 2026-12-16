@@ -1,0 +1,138 @@
+{
+  "config": {
+    "abort": {
+      "already_configured": "O dispositivo já está configurado"
+    },
+    "error": {
+      "cannot_connect": "Falha ao ligar",
+      "invalid_auth": "Autenticação inválida",
+      "unknown": "Erro inesperado"
+    },
+    "step": {
+      "user": {
+        "data": {
+          "host": "Anfitrião (IP)",
+          "password": "Palavra-passe",
+          "username": "Nome de utilizador"
+        },
+        "data_description": {
+          "host": "O nome de anfitrião ou endereço IP do seu dispositivo Ecoforest."
+        }
+      }
+    }
+  },
+  "entity": {
+    "number": {
+      "power_level": {
+        "name": "Nível Potência (Consigna)"
+      }
+    },
+    "sensor": {
+      "alarm": {
+        "name": "Mensagem Alarma",
+        "state": {
+          "air_depression": "Depressão de ar",
+          "cpu_overheating": "Sobreaquecimento da CPU",
+          "none": "Nenhum",
+          "pellets": "Pellets",
+          "unknown": "Alarme desconhecido"
+        }
+      },
+      "ambient_temperature": {
+        "name": "Temperatura Ambiente"
+      },
+      "control_mode": {
+        "name": "Modo Controle"
+      },
+      "convector_air_flow": {
+        "name": "Velocidade da bomba"
+      },
+      "cpu_temperature": {
+        "name": "Temperatura CPU"
+      },
+      "depression": {
+        "name": "Depressão Entrada Ar"
+      },
+      "extractor": {
+        "name": "Velocidade Extrator"
+      },
+      "first_level_air_depression": {
+        "name": "Primeiro Nível Ar Depressão"
+      },
+      "fuel_type": {
+        "name": "Combustível"
+      },
+      "gas_temperature": {
+        "name": "Temperatura de Gases"
+      },
+      "igniter": {
+        "name": "Resistência Ligada"
+      },
+      "ignitions": {
+        "name": "Ignições"
+      },
+      "live_pulse": {
+        "name": "Tempo pellets ON"
+      },
+      "ntc_temperature": {
+        "name": "T Impulsão (Sonda NTC)"
+      },
+      "pulse_offset": {
+        "name": "Tempo pellets OFF"
+      },
+      "return_temperature": {
+        "name": "Temperatura de retorno"
+      },
+      "status": {
+        "name": "Estado",
+        "state": {
+          "alarm": "Alarme",
+          "off": "Desligado",
+          "on": "Ligado",
+          "pre_heating": "Pré-aquecimento",
+          "shutting_down": "A desligar",
+          "stand_by": "Em espera",
+          "starting": "A iniciar"
+        }
+      },
+      "water_pressure": {
+        "name": "Pressão de Água"
+      },
+      "working_hours": {
+        "name": "Funcionamento Total"
+      },
+      "working_level": {
+        "name": "Nível Potência Atual"
+      },
+      "working_state": {
+        "name": "Estado de funcionamento"
+      },
+      "working_hours": {
+        "name": "Funcionamento Total"
+      },
+      "ignitions": {
+        "name": "Ignições"
+      },
+      "live_pulse": {
+        "name": "Tempo pellets ON"
+      },
+      "pulse_offset": {
+        "name": "Tempo pellets OFF"
+      },
+      "extractor": {
+        "name": "Velocidade Extrator"
+      },
+      "convector_air_flow": {
+        "name": "Velocidade da bomba"
+      }
+    }
+  },
+  "exceptions": {
+    "authentication_failed": {
+      "message": "Falha na autenticação no dispositivo {host}"
+    },
+    "cannot_connect": {
+      "message": "Erro ao comunicar com o dispositivo {host}"
+    }
+  }
+}
