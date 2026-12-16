@@ -22,6 +22,8 @@ API_SET_STATE_OP = "1013"
 API_SET_TEMP_OP = "1019"
 API_SET_POWER_OP = "1097"
 
+REQUIRED_STATS_KEYS = ("Tn", "Th", "Ex")
+
 
 def _normalize_base_url(host: str) -> str:
     """Normalize host/URL into a base URL without trailing slash."""
@@ -100,9 +102,14 @@ class EcoforestApi:
         """Fetch status (1002), menu-2 stats (1020), and alarms (1079)."""
         status = await self._request({"idOperacion": API_STATUS_OP})
         stats = await self._request({"idOperacion": API_STATS_OP})
-        if not status or not stats or ("estado" not in status and "Es" not in stats):
+        if (
+            not status
+            or not stats
+            or "estado" not in status
+            or any(key not in stats for key in REQUIRED_STATS_KEYS)
+        ):
             raise EcoforestConnectionError(
-                "Incomplete or empty telemetry payload received from Ecoforest controller"
+                "Incomplete or truncated telemetry payload received from Ecoforest controller"
             )
         alarms = await self._request({"idOperacion": API_ALARMS_OP})
         return Device.build({"status": status, "stats": stats, "alarms": alarms})
