@@ -55,11 +55,11 @@ SENSOR_DESCRIPTIONS: tuple[EcoforestSensorEntityDescription, ...] = (
 
 async def async_setup_entry(
     hass: HomeAssistant,
-    entry: ConfigEntry,
+    entry: EcoforestConfigEntry,
     async_add_entities: AddEntitiesCallback,
 ) -> None:
     """Set up Ecoforest sensor entities from a config entry."""
-    coordinator: EcoforestCoordinator = hass.data[DOMAIN][entry.entry_id]
+    coordinator = entry.runtime_data
     async_add_entities(
         EcoforestSensor(coordinator, entry, description)
         for description in SENSOR_DESCRIPTIONS
