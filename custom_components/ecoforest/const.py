@@ -1,5 +1,6 @@
 """Constants for the Ecoforest integration."""
-
+DOMAIN: Final = "ecoforest"
+MANUFACTURER: Final = "Ecoforest"
 from __future__ import annotations
 
 from typing import Final
