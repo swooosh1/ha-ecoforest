@@ -5,8 +5,57 @@ from __future__ import annotations
 from dataclasses import dataclass
 from enum import Enum
 import logging
+from typing import Final
 
 _LOGGER = logging.getLogger(__name__)
+
+NO_ALARM_VALUES: Final[frozenset[str]] = frozenset({"", "N", "NONE", "NULL", "-", "0"})
+
+# Official Ecoforest safety and operating alarm codes (AXXX)
+ALARM_DESCRIPTIONS: Final[dict[str, str]] = {
+    "A000": "Power disconnected while an alarm was active",
+    "A001": "Low air intake vacuum",
+    "A002": "High air intake vacuum",
+    "A003": "Minimum flue gas temperature (flame extinguished or out of pellets)",
+    "A004": "Maximum flue gas temperature exceeded",
+    "A008": "Water overpressure",
+    "A010": "Room overheated",
+    "A011": "Minimum CPU temperature",
+    "A012": "Motor overload or mechanical blockage (auger or extractor)",
+    "A013": "Motor current below minimum threshold",
+    "A014": "Motor current above maximum threshold (short circuit)",
+    "A015": "Very low air intake vacuum",
+    "A016": "Maximum flue gas temperature warning",
+    "A017": "Maximum NTC water/convection temperature warning",
+    "A018": "Extractor at 100% without sustained minimum vacuum",
+    "A019": "Flue gas extractor at 100% (maintenance required)",
+    "A020": "Temperature probe error or swapped sensors",
+    "A024": "Return NTC swapped with flow NTC or short-circuited",
+    "A026": "Maximum DHW tank temperature (sensor 1)",
+    "A029": "Minimum buffer tank temperature (sensor 1)",
+    "A030": "Maximum buffer tank temperature (sensor 1)",
+    "A031": "Minimum buffer tank temperature (sensor 2)",
+    "A032": "Maximum buffer tank temperature (sensor 2)",
+    "A033": "Burn pot open during cleaning phase",
+    "A039": "Burn pot cleaning failure or ash drawer open",
+    "A099": "No pellets / ignition failure (flue gas temperature did not reach 80 °C)",
+    "A101": "Maximum flow temperature (Zone 1)",
+    "A102": "Maximum flow temperature (Zone 2)",
+    "A103": "Maximum flow temperature (Zone 3)",
+    "A104": "Minimum flow temperature (Zone 1)",
+    "A105": "Minimum flow temperature (Zone 2)",
+    "A106": "Minimum flow temperature (Zone 3)",
+    "A107": "Maximum room temperature (Zone 1)",
+    "A108": "Maximum room temperature (Zone 2)",
+    "A109": "Maximum room temperature (Zone 3)",
+    "A110": "Minimum room temperature (Zone 1)",
+    "A111": "Minimum room temperature (Zone 2)",
+    "A112": "Minimum room temperature (Zone 3)",
+    "A120": "MODBUS communication failure (Zone 1)",
+    "A121": "THT1 not communicating",
+    "A122": "THT2 not communicating",
+    "A123": "THT3 not communicating",
+}
 
 
 class DeviceType(str, Enum):
@@ -61,7 +110,7 @@ STATE_MAPPING: dict[int, State] = {
     8: State.SHUTTING_DOWN,
     9: State.SHUTTING_DOWN,
     10: State.STAND_BY,
-    11: State.ALARM,
+    11: State.SHUTTING_DOWN,
     -2: State.ALARM,
     -3: State.SHUTTING_DOWN,
     -4: State.ALARM,
@@ -84,10 +133,16 @@ ALARM_MAPPING: dict[str, Alarm] = {
     "A001": Alarm.AIR_DEPRESSION,
     "A02": Alarm.AIR_DEPRESSION,
     "A002": Alarm.AIR_DEPRESSION,
+    "A15": Alarm.AIR_DEPRESSION,
+    "A015": Alarm.AIR_DEPRESSION,
+    "A18": Alarm.AIR_DEPRESSION,
+    "A018": Alarm.AIR_DEPRESSION,
     "A12": Alarm.CPU_OVERHEATING,
     "A012": Alarm.CPU_OVERHEATING,
     "A99": Alarm.PELLETS,
     "A099": Alarm.PELLETS,
+    "A03": Alarm.PELLETS,
+    "A003": Alarm.PELLETS,
 }
 
 FUEL_MAPPING: dict[str, str] = {
@@ -97,6 +152,32 @@ FUEL_MAPPING: dict[str, str] = {
     "03": "Almond shell",
     "04": "Firewood",
 }
+
+
+def normalize_alarm_code(raw_alarm: str | None) -> str | None:
+    """Normalize an Ecoforest alarm string into an 'AXXX' code, or None when clear."""
+    if raw_alarm is None:
+        return None
+    cleaned = raw_alarm.strip().upper()
+    if cleaned in NO_ALARM_VALUES:
+        return None
+    return cleaned
+
+
+def get_alarm_description(alarm_code: str | None) -> str | None:
+    """Return a human-readable description for an active 'AXXX' alarm code."""
+    if not alarm_code:
+        return None
+    return ALARM_DESCRIPTIONS.get(alarm_code, f"Unknown alarm ({alarm_code})")
+
+
+def resolve_state(status_code: int | None, alarm_code: str | None) -> State:
+    """Resolve operating state from raw status code and normalized AXXX alarm code."""
+    if alarm_code is not None or status_code in (-4, -2):
+        return State.ALARM
+    if status_code is None:
+        return State.OFF
+    return STATE_MAPPING.get(status_code, State.OFF)
 
 
 def _safe_float(val: str | None, default: float | None = None) -> float | None:
@@ -158,6 +239,8 @@ class Device:
 
     alarm: Alarm | None
     alarm_code: str | None
+    alarm_description: str | None
+    raw_alarm: str | None
 
     # Temperatures (°C)
     supply_temperature: float | None
@@ -216,15 +299,16 @@ class Device:
         status_code = _safe_int(status.get("estado"))
         stats_code = _safe_int(stats.get("Es"))
         raw_status_code = status_code if status_code is not None else stats_code
-        state = STATE_MAPPING.get(status_code, State.OFF) if status_code is not None else State.OFF
 
-        raw_alarm = alarms.get("get_alarmas", "").strip()
-        if not raw_alarm or raw_alarm.upper() in ("N", "NONE", "-"):
-            alarm_code = None
+        raw_alarm = alarms.get("get_alarmas", "").strip() or None
+        alarm_code = normalize_alarm_code(raw_alarm)
+        alarm_description = get_alarm_description(alarm_code)
+        state = resolve_state(raw_status_code, alarm_code)
+
+        if alarm_code is None:
             alarm = Alarm.UNKNOWN if state == State.ALARM else None
         else:
-            alarm_code = raw_alarm
-            alarm = ALARM_MAPPING.get(raw_alarm.upper(), Alarm.UNKNOWN)
+            alarm = ALARM_MAPPING.get(alarm_code, Alarm.UNKNOWN)
 
         on_raw = status.get("on_off", "").strip()
         on = on_raw in ("1", "true", "True")
@@ -267,6 +351,8 @@ class Device:
             target_temperature=_safe_float(status.get("consigna_temperatura")),
             alarm=alarm,
             alarm_code=alarm_code,
+            alarm_description=alarm_description,
+            raw_alarm=raw_alarm,
             supply_temperature=supply_temp,
             return_temperature=return_temp,
             controller_temperature=_safe_float(stats.get("Tp")),
@@ -281,7 +367,7 @@ class Device:
             auger_on_time=_safe_float(stats.get("Pn")),
             auger_off_time=_safe_float(stats.get("Pf")),
             max_power_level=_safe_int(stats.get("Ni")),
-            operating_state_code=_safe_int(stats.get("Es")),
+            operating_state_code=stats_code,
             raw_status_code=raw_status_code,
             ignition_count=_safe_int(stats.get("Ne")),
             total_runtime_hours=_safe_float(stats.get("Nh")),
