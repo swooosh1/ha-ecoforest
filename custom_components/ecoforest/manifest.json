@@ -8,7 +8,7 @@
     "@pjanuario"
   ],
   "config_flow": true,
-  "documentation": "https://github.com/YOUR_GITHUB_USERNAME/ha-ecoforest",
+  "documentation": "https://github.com/swooosh1/ha-ecoforest",
   "integration_type": "device",
   "iot_class": "local_polling",
   "loggers": [
@@ -17,5 +17,5 @@
   ],
   "requirements": [],
   "version": "2.0.0",
-  "issue_tracker": "https://github.com/YOUR_GITHUB_USERNAME/ha-ecoforest/issues"
+  "issue_tracker": "https://github.com/swooosh1/ha-ecoforest"
 }

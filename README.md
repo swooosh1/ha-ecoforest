@@ -4,7 +4,7 @@ Local polling integration for **Ecoforest** pellet stoves (**Air** models such a
 
 ## Features
 
-- **Automatic Air & Hydro/VAP Detection:** Detects controller family (`Me` and `pC`) and exposes the right hardware sensors automatically.
+- **Automatic Air & Hydro Detection:** Detects controller family (`Me` and `pC`) and exposes the right hardware sensors automatically.
 - **Full Local Telemetry (`1002`, `1020`, `1079`):**
   - Operating state, active alarm (`1079` `get_alarmas`), power switch, and target power level control (`1–9`).
   - **Hydro / VAP sensors:** Supply temperature (`Tn`), Return temperature (`Rt`), System water pressure (`Pa`), and Circulation pump speed (`Co`).
@@ -14,6 +14,6 @@ Local polling integration for **Ecoforest** pellet stoves (**Air** models such a
 ## Installation via Home Assistant Marketplace / HACS
 
 1. Open **Settings → Marketplace** (or **HACS**) in Home Assistant.
-2. Click **Add from link** (or **Custom repositories**) and enter this repository's GitHub URL (`https://github.com/YOUR_GITHUB_USERNAME/ha-ecoforest`).
+2. Click **Add from link** (or **Custom repositories**) and enter this repository's GitHub URL (`https://github.com/swooosh1/ha-ecoforest`).
 3. Install **Ecoforest** and restart Home Assistant.
 4. Go to **Settings → Devices & services → + Add integration**, search for **Ecoforest**, and enter your device IP/hostname and credentials.
