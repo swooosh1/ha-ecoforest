@@ -17,3 +17,7 @@ Local polling integration for **Ecoforest** pellet stoves (**Air** models such a
 2. Click **Add from link** (or **Custom repositories**) and enter this repository's GitHub URL (`https://github.com/swooosh1/ha-ecoforest`).
 3. Install **Ecoforest** and restart Home Assistant.
 4. Go to **Settings → Devices & services → + Add integration**, search for **Ecoforest**, and enter your device IP/hostname and credentials.
+
+## Credits
+
+- Based on the original [`pyecoforest`](https://github.com/pjanuario/pyecoforest) library and Home Assistant Ecoforest integration created by [Pedro Januário (@pjanuario)](https://github.com/pjanuario).

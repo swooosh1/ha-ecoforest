@@ -5,7 +5,7 @@
     "climate.thermostats_heating"
   ],
   "codeowners": [
-    "@pjanuario"
+    "@swooosh1"
   ],
   "config_flow": true,
   "documentation": "https://github.com/swooosh1/ha-ecoforest",
