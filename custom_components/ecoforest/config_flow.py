@@ -1,24 +1,26 @@
 """Config flow for Ecoforest integration."""
 
+from __future__ import annotations
+
 import logging
 from typing import Any, override
 
-import probatio
-from .pyecoforest.api import EcoforestApi
-from .pyecoforest.exceptions import EcoforestAuthenticationRequired
+import voluptuous as vol
 
 from homeassistant.config_entries import ConfigFlow, ConfigFlowResult
 from homeassistant.const import CONF_HOST, CONF_PASSWORD, CONF_USERNAME
+from homeassistant.helpers import config_validation as cv
 
 from .const import DOMAIN, MANUFACTURER
+from .pyecoforest import EcoforestApi, EcoforestAuthenticationRequired
 
 _LOGGER = logging.getLogger(__name__)
 
-STEP_USER_DATA_SCHEMA = probatio.Schema(
+STEP_USER_DATA_SCHEMA = vol.Schema(
     {
-        probatio.Required(CONF_HOST): str,
-        probatio.Required(CONF_USERNAME): str,
-        probatio.Required(probatio.Secret(CONF_PASSWORD)): str,
+        vol.Required(CONF_HOST): cv.string,
+        vol.Optional(CONF_USERNAME, default=""): cv.string,
+        vol.Optional(CONF_PASSWORD, default=""): cv.string,
     }
 )
 
@@ -39,19 +41,23 @@ class EcoForestConfigFlow(ConfigFlow, domain=DOMAIN):
             try:
                 api = EcoforestApi(
                     user_input[CONF_HOST],
-                    (user_input[CONF_USERNAME], user_input[CONF_PASSWORD]),
+                    (
+                        user_input.get(CONF_USERNAME, ""),
+                        user_input.get(CONF_PASSWORD, ""),
+                    ),
                 )
                 device = await api.get()
             except EcoforestAuthenticationRequired:
                 errors["base"] = "invalid_auth"
             except Exception:
-                _LOGGER.exception("Unexpected exception")
+                _LOGGER.exception("Unexpected error connecting to Ecoforest")
                 errors["base"] = "cannot_connect"
             else:
                 await self.async_set_unique_id(device.serial_number)
                 self._abort_if_unique_id_configured()
                 return self.async_create_entry(
-                    title=f"{MANUFACTURER} {device.serial_number}", data=user_input
+                    title=f"{MANUFACTURER} {device.model} ({device.serial_number})",
+                    data=user_input,
                 )
 
         return self.async_show_form(

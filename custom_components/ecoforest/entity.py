@@ -1,17 +1,18 @@
-"""Base Entity for Ecoforest."""
+"""Base entity for Ecoforest."""
 
-from pyecoforest.models.device import Device
+from __future__ import annotations
 
 from homeassistant.helpers.device_registry import DeviceInfo
 from homeassistant.helpers.entity import EntityDescription
 from homeassistant.helpers.update_coordinator import CoordinatorEntity
 
 from .const import DOMAIN, MANUFACTURER
-from .coordinator import EcoforestCoordinator
+from .coordinator import EcoforestConfigEntry
+from .pyecoforest.models.device import Device
 
 
 class EcoforestEntity(CoordinatorEntity[EcoforestCoordinator]):
-    """Common Ecoforest entity using CoordinatorEntity."""
+    """Base CoordinatorEntity for Ecoforest."""
 
     _attr_has_entity_name = True
 
@@ -20,7 +21,7 @@ class EcoforestEntity(CoordinatorEntity[EcoforestCoordinator]):
         coordinator: EcoforestCoordinator,
         description: EntityDescription,
     ) -> None:
-        """Initialize device information."""
+        """Initialize base entity."""
         self.entity_description = description
         self._attr_unique_id = f"{coordinator.data.serial_number}_{description.key}"
 
@@ -28,14 +29,14 @@ class EcoforestEntity(CoordinatorEntity[EcoforestCoordinator]):
 
         self._attr_device_info = DeviceInfo(
             identifiers={(DOMAIN, coordinator.data.serial_number)},
-            name=MANUFACTURER,
-            model=coordinator.data.model_name,
+            name=f"{MANUFACTURER} ({coordinator.data.model})",
+            model=coordinator.data.model,
             sw_version=coordinator.data.firmware,
             manufacturer=MANUFACTURER,
         )
 
     @property
     def data(self) -> Device:
-        """Return ecoforest data."""
-        assert self.coordinator.data
+        """Return the latest Device model."""
+        assert self.coordinator.data is not None
         return self.coordinator.data

@@ -1,0 +1,128 @@
+{
+  "config": {
+    "abort": {
+      "already_configured": "Device is already configured"
+    },
+    "error": {
+      "cannot_connect": "Failed to connect",
+      "invalid_auth": "Invalid authentication",
+      "unknown": "Unexpected error"
+    },
+    "step": {
+      "user": {
+        "data": {
+          "host": "Host",
+          "password": "Password",
+          "username": "Username"
+        },
+        "data_description": {
+          "host": "The hostname, IP address, or URL of your Ecoforest device."
+        }
+      }
+    }
+  },
+  "entity": {
+    "switch": {
+      "power_switch": {
+        "name": "Power"
+      }
+    },
+    "number": {
+      "max_power_level_setpoint": {
+        "name": "Target power level"
+      }
+    },
+    "sensor": {
+      "operating_state": {
+        "name": "Operating state",
+        "state": {
+          "alarm": "Alarm",
+          "off": "Off",
+          "on": "On",
+          "pre_heating": "Pre-heating",
+          "shutting_down": "Shutting down",
+          "stand_by": "Standby",
+          "starting": "Starting"
+        }
+      },
+      "active_alarm": {
+        "name": "Active alarm",
+        "state": {
+          "air_depression": "Air depression",
+          "cpu_overheating": "CPU overheating",
+          "none": "None",
+          "pellets": "Pellets",
+          "unknown": "Unknown alarm"
+        }
+      },
+      "max_power_level": {
+        "name": "Max power level"
+      },
+      "supply_temperature": {
+        "name": "Supply temperature"
+      },
+      "return_temperature": {
+        "name": "Return temperature"
+      },
+      "flue_gas_temperature": {
+        "name": "Flue gas temperature"
+      },
+      "controller_temperature": {
+        "name": "Controller temperature"
+      },
+      "room_temperature": {
+        "name": "Room temperature"
+      },
+      "system_water_pressure": {
+        "name": "System water pressure"
+      },
+      "circulation_pump_speed": {
+        "name": "Circulation pump speed"
+      },
+      "convection_fan_speed": {
+        "name": "Convection fan speed"
+      },
+      "exhaust_fan_speed": {
+        "name": "Exhaust fan speed"
+      },
+      "intake_draft": {
+        "name": "Intake draft"
+      },
+      "primary_air_depression": {
+        "name": "Primary air depression"
+      },
+      "auger_on_time": {
+        "name": "Auger on time"
+      },
+      "auger_off_time": {
+        "name": "Auger off time"
+      },
+      "ignition_count": {
+        "name": "Ignition count"
+      },
+      "total_runtime": {
+        "name": "Total runtime"
+      },
+      "igniter_state": {
+        "name": "Igniter state"
+      },
+      "control_mode": {
+        "name": "Control mode"
+      },
+      "fuel_type": {
+        "name": "Fuel type"
+      },
+      "auxiliary_raw": {
+        "name": "Auxiliary (Am)"
+      }
+    }
+  },
+  "exceptions": {
+    "authentication_failed": {
+      "message": "Authentication on device {host} failed"
+    },
+    "cannot_connect": {
+      "message": "Error communicating with device {host}"
+    }
+  }
+}

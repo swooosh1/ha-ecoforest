@@ -1,0 +1,40 @@
+{
+  "entity": {
+    "switch": {
+      "power_switch": {
+        "default": "mdi:power"
+      }
+    },
+    "number": {
+      "max_power_level_setpoint": {
+        "default": "mdi:gauge"
+      }
+    },
+    "sensor": {
+      "active_alarm": {
+        "default": "mdi:alert"
+      },
+      "system_water_pressure": {
+        "default": "mdi:gauge"
+      },
+      "circulation_pump_speed": {
+        "default": "mdi:pump"
+      },
+      "convection_fan_speed": {
+        "default": "mdi:fan"
+      },
+      "exhaust_fan_speed": {
+        "default": "mdi:fan-chevron-up"
+      },
+      "igniter_state": {
+        "default": "mdi:fire"
+      },
+      "control_mode": {
+        "default": "mdi:tune"
+      },
+      "fuel_type": {
+        "default": "mdi:fire-circle"
+      }
+    }
+  }
+}

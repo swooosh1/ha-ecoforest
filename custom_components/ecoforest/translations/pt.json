@@ -1,0 +1,128 @@
+{
+  "config": {
+    "abort": {
+      "already_configured": "O dispositivo já está configurado"
+    },
+    "error": {
+      "cannot_connect": "Falha ao ligar",
+      "invalid_auth": "Autenticação inválida",
+      "unknown": "Erro inesperado"
+    },
+    "step": {
+      "user": {
+        "data": {
+          "host": "Anfitrião (IP)",
+          "password": "Palavra-passe",
+          "username": "Nome de utilizador"
+        },
+        "data_description": {
+          "host": "O nome de anfitrião, endereço IP ou URL do seu dispositivo Ecoforest."
+        }
+      }
+    }
+  },
+  "entity": {
+    "switch": {
+      "power_switch": {
+        "name": "Energia"
+      }
+    },
+    "number": {
+      "max_power_level_setpoint": {
+        "name": "Nível de potência alvo"
+      }
+    },
+    "sensor": {
+      "operating_state": {
+        "name": "Estado de funcionamento",
+        "state": {
+          "alarm": "Alarme",
+          "off": "Desligado",
+          "on": "Ligado",
+          "pre_heating": "Pré-aquecimento",
+          "shutting_down": "A desligar",
+          "stand_by": "Em espera",
+          "starting": "A iniciar"
+        }
+      },
+      "active_alarm": {
+        "name": "Alarme ativo",
+        "state": {
+          "air_depression": "Depressão de ar",
+          "cpu_overheating": "Sobreaquecimento da CPU",
+          "none": "Nenhum",
+          "pellets": "Pellets",
+          "unknown": "Alarme desconhecido"
+        }
+      },
+      "max_power_level": {
+        "name": "Nível máximo de potência"
+      },
+      "supply_temperature": {
+        "name": "Temperatura de impulsão"
+      },
+      "return_temperature": {
+        "name": "Temperatura de retorno"
+      },
+      "flue_gas_temperature": {
+        "name": "Temperatura dos gases de combustão"
+      },
+      "controller_temperature": {
+        "name": "Temperatura do controlador"
+      },
+      "room_temperature": {
+        "name": "Temperatura ambiente"
+      },
+      "system_water_pressure": {
+        "name": "Pressão da água do sistema"
+      },
+      "circulation_pump_speed": {
+        "name": "Velocidade da bomba de circulação"
+      },
+      "convection_fan_speed": {
+        "name": "Velocidade da ventoinha de convecção"
+      },
+      "exhaust_fan_speed": {
+        "name": "Velocidade do extrator"
+      },
+      "intake_draft": {
+        "name": "Tiragem de admissão"
+      },
+      "primary_air_depression": {
+        "name": "Depressão primária de ar"
+      },
+      "auger_on_time": {
+        "name": "Tempo sem-fim ligado"
+      },
+      "auger_off_time": {
+        "name": "Tempo sem-fim desligado"
+      },
+      "ignition_count": {
+        "name": "Contagem de ignições"
+      },
+      "total_runtime": {
+        "name": "Tempo total de funcionamento"
+      },
+      "igniter_state": {
+        "name": "Estado do isqueiro"
+      },
+      "control_mode": {
+        "name": "Modo de controlo"
+      },
+      "fuel_type": {
+        "name": "Tipo de combustível"
+      },
+      "auxiliary_raw": {
+        "name": "Auxiliar (Am)"
+      }
+    }
+  },
+  "exceptions": {
+    "authentication_failed": {
+      "message": "Falha na autenticação no dispositivo {host}"
+    },
+    "cannot_connect": {
+      "message": "Erro ao comunicar com o dispositivo {host}"
+    }
+  }
+}

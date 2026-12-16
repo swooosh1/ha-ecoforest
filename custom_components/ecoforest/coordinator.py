@@ -1,17 +1,17 @@
-"""The ecoforest coordinator."""
+"""DataUpdateCoordinator for the Ecoforest integration."""
+
+from __future__ import annotations
 
 import logging
 from typing import override
-
-from .pyecoforest.api import EcoforestApi
-from .pyecoforest.exceptions import EcoforestError
-from .pyecoforest.models.device import Device
 
 from homeassistant.config_entries import ConfigEntry
 from homeassistant.core import HomeAssistant
 from homeassistant.helpers.update_coordinator import DataUpdateCoordinator, UpdateFailed
 
 from .const import POLLING_INTERVAL
+from .pyecoforest import EcoforestApi, EcoforestError
+from .pyecoforest.models.device import Device
 
 _LOGGER = logging.getLogger(__name__)
 
@@ -19,13 +19,15 @@ type EcoforestConfigEntry = ConfigEntry[EcoforestCoordinator]
 
 
 class EcoforestCoordinator(DataUpdateCoordinator[Device]):
-    """DataUpdateCoordinator to gather data from ecoforest device."""
+    """Coordinator to poll status, menu-2 telemetry, and alarms from Ecoforest."""
 
     def __init__(
-        self, hass: HomeAssistant, entry: EcoforestConfigEntry, api: EcoforestApi
+        self,
+        hass: HomeAssistant,
+        entry: EcoforestConfigEntry,
+        api: EcoforestApi,
     ) -> None:
-        """Initialize DataUpdateCoordinator."""
-
+        """Initialize the coordinator."""
         super().__init__(
             hass,
             _LOGGER,
@@ -37,16 +39,17 @@ class EcoforestCoordinator(DataUpdateCoordinator[Device]):
 
     @override
     async def _async_update_data(self) -> Device:
-        """Fetch all device and sensor data from api."""
+        """Fetch latest data from the Ecoforest controller."""
         try:
             data = await self.api.get()
         except EcoforestError as err:
             if self.data is not None:
-                # We have old data, so just log a debug message and return it silently
-                _LOGGER.debug("Missed a poll from Ecoforest, using cached data. Error: %s", err)
+                _LOGGER.debug(
+                    "Transient poll error from Ecoforest, keeping cached data: %s",
+                    err,
+                )
                 return self.data
-            # Only fail and show 'unknown' if it's the very first connection attempt
-            raise UpdateFailed(f"Error communicating with API: {err}") from err
+            raise UpdateFailed(f"Error communicating with Ecoforest device: {err}") from err
 
-        _LOGGER.debug("Ecoforest data: %s", data)
+        _LOGGER.debug("Ecoforest state updated: %s", data)
         return data
