@@ -2,16 +2,20 @@
 
 from __future__ import annotations
 
+from typing import TYPE_CHECKING
+
 from homeassistant.helpers.device_registry import DeviceInfo
 from homeassistant.helpers.entity import EntityDescription
 from homeassistant.helpers.update_coordinator import CoordinatorEntity
 
 from .const import DOMAIN, MANUFACTURER
-from .coordinator import EcoforestConfigEntry
 from .pyecoforest.models.device import Device
 
+if TYPE_CHECKING:
+    from .coordinator import EcoforestCoordinator
 
-class EcoforestEntity(CoordinatorEntity[EcoforestCoordinator]):
+
+class EcoforestEntity(CoordinatorEntity["EcoforestCoordinator"]):
     """Base CoordinatorEntity for Ecoforest."""
 
     _attr_has_entity_name = True
