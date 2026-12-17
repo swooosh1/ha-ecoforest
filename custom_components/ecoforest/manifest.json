@@ -11,11 +11,11 @@
   "documentation": "https://github.com/swooosh1/ha-ecoforest",
   "integration_type": "device",
   "iot_class": "local_polling",
+  "issue_tracker": "https://github.com/swooosh1/ha-ecoforest/issues",
   "loggers": [
     "pyecoforest",
     "custom_components.ecoforest"
   ],
   "requirements": [],
-  "version": "2.0.7",
-  "issue_tracker": "https://github.com/swooosh1/ha-ecoforest"
+  "version": "2.0.12"
 }
