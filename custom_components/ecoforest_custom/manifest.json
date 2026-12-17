@@ -1,6 +1,6 @@
 {
-  "domain": "ecoforest",
-  "name": "Ecoforest",
+  "domain": "ecoforest_custom",
+  "name": "Ecoforest Custom",
   "categories": [
     "climate.thermostats_heating"
   ],
@@ -14,8 +14,8 @@
   "issue_tracker": "https://github.com/swooosh1/ha-ecoforest/issues",
   "loggers": [
     "pyecoforest",
-    "custom_components.ecoforest"
+    "custom_components.ecoforest_custom"
   ],
   "requirements": [],
-  "version": "2.0.12"
+  "version": "3.0.0"
 }
