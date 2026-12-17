@@ -106,6 +106,9 @@
       "total_runtime": {
         "name": "Total runtime"
       },
+	  "alarm_description": {
+        "name": "Alarm description"
+      },
       "igniter_state": {
         "name": "Igniter state"
       },

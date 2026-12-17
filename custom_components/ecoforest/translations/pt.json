@@ -112,6 +112,9 @@
       "control_mode": {
         "name": "Modo de controlo"
       },
+	  "alarm_description": {
+        "name": "Descrição do alarme"
+      },
       "fuel_type": {
         "name": "Tipo de combustível"
       },
