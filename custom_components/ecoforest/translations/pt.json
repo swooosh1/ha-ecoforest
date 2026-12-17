@@ -11,12 +11,12 @@
     "step": {
       "user": {
         "data": {
-          "host": "Anfitrião (IP)",
+          "host": "Endereço",
           "password": "Palavra-passe",
           "username": "Nome de utilizador"
         },
         "data_description": {
-          "host": "O nome de anfitrião, endereço IP ou URL do seu dispositivo Ecoforest."
+          "host": "O nome do anfitrião, endereço IP ou URL do seu dispositivo Ecoforest."
         }
       }
     }
@@ -29,7 +29,7 @@
     },
     "number": {
       "max_power_level_setpoint": {
-        "name": "Nível de potência alvo"
+        "name": "Nível de potência pretendido"
       }
     },
     "sensor": {
@@ -55,6 +55,9 @@
           "unknown": "Alarme desconhecido"
         }
       },
+      "alarm_description": {
+        "name": "Descrição do alarme"
+      },
       "raw_status_code": {
         "name": "Código de estado"
       },
@@ -62,7 +65,7 @@
         "name": "Nível máximo de potência"
       },
       "supply_temperature": {
-        "name": "Temperatura de impulsão"
+        "name": "Temperatura de saída"
       },
       "return_temperature": {
         "name": "Temperatura de retorno"
@@ -86,34 +89,31 @@
         "name": "Velocidade da ventoinha de convecção"
       },
       "exhaust_fan_speed": {
-        "name": "Velocidade do extrator"
+        "name": "Velocidade do extrator de fumos"
       },
       "intake_draft": {
         "name": "Tiragem de admissão"
       },
       "primary_air_depression": {
-        "name": "Depressão primária de ar"
+        "name": "Depressão de ar primário"
       },
       "auger_on_time": {
-        "name": "Tempo sem-fim ligado"
+        "name": "Tempo de alimentação do sem-fim"
       },
       "auger_off_time": {
-        "name": "Tempo sem-fim desligado"
+        "name": "Tempo de pausa do sem-fim"
       },
       "ignition_count": {
-        "name": "Contagem de ignições"
+        "name": "Número de ignições"
       },
       "total_runtime": {
         "name": "Tempo total de funcionamento"
       },
       "igniter_state": {
-        "name": "Estado do isqueiro"
+        "name": "Estado da resistência de ignição"
       },
       "control_mode": {
         "name": "Modo de controlo"
-      },
-	  "alarm_description": {
-        "name": "Descrição do alarme"
       },
       "fuel_type": {
         "name": "Tipo de combustível"

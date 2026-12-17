@@ -55,6 +55,9 @@
           "unknown": "Unknown alarm"
         }
       },
+      "alarm_description": {
+        "name": "Alarm description"
+      },
       "raw_status_code": {
         "name": "Status code"
       },
