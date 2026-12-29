@@ -1,7 +1,8 @@
 {
   "config": {
     "abort": {
-      "already_configured": "Device is already configured"
+      "already_configured": "Device is already configured",
+      "reauth_successful": "Re-authentication was successful"
     },
     "error": {
       "cannot_connect": "Failed to connect",
@@ -17,6 +18,14 @@
         },
         "data_description": {
           "host": "The hostname, IP address, or URL of your Ecoforest device."
+        }
+      },
+      "reauth_confirm": {
+        "title": "Reauthenticate Ecoforest Custom",
+        "description": "Authentication failed for Ecoforest device at {host}. Please enter your updated credentials.",
+        "data": {
+          "username": "Username",
+          "password": "Password"
         }
       }
     }

@@ -1,7 +1,8 @@
 {
   "config": {
     "abort": {
-      "already_configured": "O dispositivo já está configurado"
+      "already_configured": "O dispositivo já está configurado",
+      "reauth_successful": "A reautenticação foi bem-sucedida"
     },
     "error": {
       "cannot_connect": "Falha ao ligar",
@@ -17,6 +18,14 @@
         },
         "data_description": {
           "host": "O nome do anfitrião, endereço IP ou URL do seu dispositivo Ecoforest."
+        }
+      },
+      "reauth_confirm": {
+        "title": "Reautenticar Ecoforest Custom",
+        "description": "A autenticação falhou para o dispositivo Ecoforest em {host}. Por favor, introduza as suas credenciais atualizadas.",
+        "data": {
+          "username": "Nome de utilizador",
+          "password": "Palavra-passe"
         }
       }
     }
