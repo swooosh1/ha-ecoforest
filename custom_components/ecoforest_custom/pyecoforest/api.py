@@ -20,7 +20,8 @@ API_STATS_OP = "1020"
 API_ALARMS_OP = "1079"
 API_SET_STATE_OP = "1013"
 API_SET_TEMP_OP = "1019"
-API_SET_POWER_OP = "1097"
+API_SET_POWER_HYDRO_OP = "1097"
+API_SET_POWER_AIR_OP = "1004"
 
 REQUIRED_STATS_KEYS = ("Tn", "Th", "Ex")
 
@@ -124,9 +125,16 @@ class EcoforestApi:
         await self._request({"idOperacion": API_SET_STATE_OP, "on_off": "0"})
         return await self.get()
 
-    async def set_power(self, power: int) -> Device:
+    async def set_power(self, power: int, *, is_air: bool = False) -> Device:
         """Set maximum/target power level."""
-        await self._request({"idOperacion": API_SET_POWER_OP, "nivelmax_onoff": str(power)})
+        if is_air:
+            await self._request(
+                {"idOperacion": API_SET_POWER_AIR_OP, "potencia": str(power)}
+            )
+        else:
+            await self._request(
+                {"idOperacion": API_SET_POWER_HYDRO_OP, "nivelmax_onoff": str(power)}
+            )
         return await self.get()
 
     async def set_temperature(self, temperature: float) -> Device:

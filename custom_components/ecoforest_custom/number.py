@@ -8,11 +8,12 @@ from typing import override
 
 from homeassistant.components.number import NumberEntity, NumberEntityDescription
 from homeassistant.core import HomeAssistant
+from homeassistant.exceptions import HomeAssistantError
 from homeassistant.helpers.entity_platform import AddConfigEntryEntitiesCallback
 
 from .coordinator import EcoforestConfigEntry
 from .entity import EcoforestEntity
-from .pyecoforest.models.device import Device
+from .pyecoforest.models.device import Device, DeviceType
 
 
 @dataclass(frozen=True, kw_only=True)
@@ -41,6 +42,9 @@ async def async_setup_entry(
 ) -> None:
     """Set up Ecoforest number platform."""
     coordinator = entry.runtime_data
+    if coordinator.data.device_type == DeviceType.UNKNOWN:
+        return
+
     async_add_entities(
         EcoforestNumberEntity(coordinator, description)
         for description in NUMBER_ENTITIES
@@ -61,5 +65,11 @@ class EcoforestNumberEntity(EcoforestEntity, NumberEntity):
     @override
     async def async_set_native_value(self, value: float) -> None:
         """Set the power level on the device."""
-        await self.coordinator.api.set_power(int(value))
+        if self.data.device_type == DeviceType.UNKNOWN:
+            raise HomeAssistantError(
+                "Cannot set power level for an unknown Ecoforest device model"
+            )
+        await self.coordinator.api.set_power(
+            int(value), is_air=self.data.is_air
+        )
         await self.coordinator.async_request_refresh()
